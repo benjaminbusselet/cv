@@ -1,7 +1,7 @@
 import React from "react";
 import Reveal from "./Reveal";
 
-// En-tête commun aux sections de l'accueil : numéro, titre, phrase d'intro.
+// Header shared by the home page sections: number, title, introduction.
 export default function SectionHeading({ index, title, intro }) {
   return (
     <Reveal className="section-heading">

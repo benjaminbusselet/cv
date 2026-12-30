@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
     plugins: [react()],
-    base: '/cv/',  // Spécifie le chemin correct pour GitHub Pages
+    base: '/cv/',  // Correct path for GitHub Pages
 });

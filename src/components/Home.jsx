@@ -1,12 +1,12 @@
 import React, { useEffect } from "react";
 import Presentation from "./PresentationComponent";
-import Competences from "./CompetencesComponent";
-import Projets from "./ProjetsComponent";
-import Parcours from "./ParcoursComponent";
+import Skills from "./SkillsComponent";
+import Projects from "./ProjectsComponent";
+import Background from "./BackgroundComponent";
 import Contact from "./ContactComponent";
 
-// Page d'accueil longue ; `section` (fourni par la route /competences,
-// /projets...) indique la section à faire défiler jusqu'en haut.
+// Long home page; `section` (given by the /competences,
+// /projets... route) tells which section to scroll to the top.
 export default function Home({ section }) {
   useEffect(() => {
     if (!section) {
@@ -19,9 +19,9 @@ export default function Home({ section }) {
   return (
     <>
       <Presentation />
-      <Competences />
-      <Projets />
-      <Parcours />
+      <Skills />
+      <Projects />
+      <Background />
       <Contact />
     </>
   );

@@ -1,6 +1,6 @@
-// Génère src/assets/files/cv.pdf depuis src/data/resumeData.js (même
-// source que le site), en imprimant une page HTML avec Chrome headless.
-// Usage : npm run cv:pdf   (CHROME=/chemin/vers/chrome pour un autre binaire)
+// Generates src/assets/files/cv.pdf from src/data/resumeData.js (same
+// source as the site), by printing an HTML page with headless Chrome.
+// Usage: npm run cv:pdf   (CHROME=/path/to/chrome for another binary)
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -11,7 +11,7 @@ import {
   skillGroups,
   otherSkills,
   experiences,
-  formations,
+  education,
   caseStudies,
   otherProjects,
 } from "../src/data/resumeData.js";
@@ -42,7 +42,7 @@ const experienceHtml = experiences
   )
   .join("");
 
-const formationHtml = formations
+const educationHtml = education
   .map(
     (f) => `
     <div class="entry">
@@ -121,7 +121,7 @@ const html = `<!doctype html>
   <main>
     <section><h2>PROFIL</h2><p>${t(profile.tagline)} ${t(profile.availability)}</p></section>
     <section><h2>EXPÉRIENCE PROFESSIONNELLE</h2>${experienceHtml}</section>
-    <section><h2>FORMATION</h2>${formationHtml}</section>
+    <section><h2>FORMATION</h2>${educationHtml}</section>
     <section><h2>PROJETS</h2>${projectsHtml}</section>
   </main>
 </body></html>`;
@@ -137,4 +137,4 @@ execFileSync(CHROME, [
   `--print-to-pdf=${OUTPUT}`,
   `file://${htmlPath}`,
 ], { stdio: "ignore" });
-console.log(`CV généré : ${OUTPUT}`);
+console.log(`Resume written: ${OUTPUT}`);

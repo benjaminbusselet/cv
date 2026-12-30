@@ -6,9 +6,9 @@ import Home from "./components/Home";
 import ProjectPage from "./components/ProjectPage";
 import CvPage from "./components/CvPage";
 
-// Chaque section de l'accueil garde sa propre route : la navigation
-// fonctionne avec le HashRouter (pas d'ancre #id possible) et les
-// liens déjà partagés (/presentation, /projets...) restent valides.
+// Each section of the home page keeps its own route: navigation
+// works with the HashRouter (no #id anchor possible) and links
+// already shared (/presentation, /projets...) stay valid.
 export const SECTIONS = ["presentation", "competences", "projets", "parcours", "contact"];
 
 export default function App() {
@@ -25,8 +25,8 @@ export default function App() {
           ))}
           <Route path="/projet/:slug" element={<ProjectPage />} />
           <Route path="/cv" element={<CvPage />} />
-          {/* Anciennes routes conservées pour ne pas casser des liens
-              externes déjà partagés (LinkedIn, favoris...). */}
+          {/* Old routes kept so as not to break links
+              already shared elsewhere (LinkedIn, bookmarks...). */}
           <Route path="/experiences" element={<Navigate to="/parcours" replace />} />
           <Route path="/formations" element={<Navigate to="/parcours" replace />} />
           <Route path="/devweb" element={<Navigate to="/competences" replace />} />

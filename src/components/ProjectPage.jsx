@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiGithub } from "react-icons/fi";
 import Reveal from "./Reveal";
-import { ProjectVisual } from "./ProjetsComponent";
+import { ProjectVisual } from "./ProjectsComponent";
 import { caseStudies } from "../data/resumeData";
 import { useLang } from "../i18n";
 

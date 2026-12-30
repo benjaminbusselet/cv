@@ -18,7 +18,7 @@ function SkillCard({ name }) {
   );
 }
 
-export default function Competences() {
+export default function Skills() {
   const { t } = useLang();
 
   return (

@@ -16,9 +16,9 @@
     --page-width: 1100px;
 }
 
-/* Mode sombre : suit le système tant que l'utilisateur n'a rien choisi
-   (data-theme absent), sinon le bouton du header fixe data-theme.
-   Mêmes ratios de contraste WCAG AA que la palette claire. */
+/* Dark mode: follows the system until the user chooses
+   (no data-theme), otherwise the header button sets data-theme.
+   Same WCAG AA contrast ratios as the light palette. */
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         --color-text: #f3efe8;
@@ -216,7 +216,7 @@ main {
     }
 }
 
-/* ---------- Éléments communs ---------- */
+/* ---------- Shared elements ---------- */
 
 .section {
     padding: 96px 0 24px;
@@ -351,7 +351,7 @@ a:hover .nudge {
     color: var(--color-accent);
 }
 
-/* ---------- Présentation ---------- */
+/* ---------- Presentation ---------- */
 
 .hero {
     display: grid;
@@ -423,7 +423,7 @@ a:hover .nudge {
     }
 }
 
-/* ---------- Compétences ---------- */
+/* ---------- Skills ---------- */
 
 .skills-panels {
     display: grid;
@@ -453,8 +453,8 @@ a:hover .nudge {
     transform: translateY(-3px);
 }
 
-/* --icon-bg : pastille claire en mode sombre, pour que les couleurs de
-   marque foncées (Lua, MySQL, Next.js...) restent lisibles. */
+/* --icon-bg: light dot in dark mode, so that the colors of
+   dark brands (Lua, MySQL, Next.js...) stay readable. */
 .skill-card__icon {
     color: var(--brand);
     font-size: 1.2rem;
@@ -476,7 +476,7 @@ a:hover .nudge {
     padding-left: 18px;
 }
 
-/* ---------- Projets ---------- */
+/* ---------- Projects ---------- */
 
 .cases {
     display: flex;
@@ -595,15 +595,15 @@ a:hover .nudge {
     font-size: 0.92rem;
 }
 
-/* ---------- Parcours ---------- */
+/* ---------- Background ---------- */
 
-.parcours {
+.background {
     display: grid;
     grid-template-columns: 1.3fr 1fr;
     gap: 48px;
 }
 
-.parcours .subheading {
+.background .subheading {
     margin-top: 0;
 }
 
@@ -662,7 +662,7 @@ a:hover .nudge {
 }
 
 @media (max-width: 760px) {
-    .parcours {
+    .background {
         grid-template-columns: 1fr;
     }
 }
@@ -701,7 +701,7 @@ a:hover .nudge {
     color: var(--color-accent);
 }
 
-/* ---------- Étude de cas ---------- */
+/* ---------- Case study ---------- */
 
 .case {
     padding-top: 40px;
@@ -772,7 +772,7 @@ a:hover .nudge {
     animation: nudge 0.8s ease-in-out infinite;
 }
 
-/* ---------- Page CV ---------- */
+/* ---------- Resume page ---------- */
 
 .cv-page {
     padding-top: 40px;

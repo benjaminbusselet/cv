@@ -1,6 +1,6 @@
-// Données du CV, centralisées pour éviter la duplication dans les composants.
-// Un texte traduit s'écrit { fr, en } ; un texte identique dans les deux
-// langues (nom propre, techno) reste une simple chaîne. Voir tr() dans i18n.jsx.
+// Resume data, kept in one place to avoid duplication in the components.
+// A translated text is written { fr, en }; a text that is the same in both
+// languages (proper noun, technology) stays a plain string. See tr() in i18n.jsx.
 
 export const profile = {
   name: "Benjamin Busselet",
@@ -40,10 +40,10 @@ export const softSkills = [
   { fr: "Ouvert d'esprit", en: "Open-minded" },
 ];
 
-// Groupées par nature réelle (langage / framework-librairie / outil /
-// base de données) plutôt qu'en une seule liste plate — un langage et
-// un outil de build ne sont pas des "compétences" comparables. Chaque
-// groupe reste ordonné par pertinence marché actuelle.
+// Grouped by real nature (language / framework-library / tool /
+// database) rather than in one flat list: a language and
+// a build tool are not comparable "skills". Each
+// group stays ordered by current market relevance.
 export const skillGroups = [
   {
     title: { fr: "Langages", en: "Languages" },
@@ -90,8 +90,8 @@ export const otherSkills = [
 ];
 
 export const experiences = [
-  // Un seul intitulé pour tout le poste chez SGG (contrat du 03/03/2022 :
-  // « Intégrateur Low code ») ; l'encadrement de 2023 figure en mission.
+  // A single title for the whole position at SGG (contract of 2022-03-03:
+  // "Intégrateur Low code"); the 2023 team lead role is listed as a task.
   {
     period: { fr: "Mars 2022 - aujourd'hui", en: "Mar. 2022 - present" },
     company: "Smart Global Governance",
@@ -128,8 +128,8 @@ export const experiences = [
       },
     ],
   },
-  // Carrière d'avant la reconversion résumée en une ligne, sans dates
-  // détaillées : ~10 ans cumulés (certificats de travail 2001-2017).
+  // Career before the change of profession summed up in one line, without
+  // detailed dates: about 10 years in total (work certificates 2001-2017).
   {
     period: { fr: "Avant la reconversion", en: "Before retraining" },
     company: { fr: "Maintenance informatique & helpdesk", en: "IT maintenance & helpdesk" },
@@ -142,10 +142,10 @@ export const experiences = [
   },
 ];
 
-export const formations = [
+export const education = [
   {
     period: "2017 - 2020",
-    // Diplôme du 01/04/2020 : « titre de niveau 6 » RNCP, pas un master universitaire.
+    // Diploma of 2020-04-01: RNCP "titre de niveau 6", not a university master's degree.
     title: {
       fr: "Titre RNCP niveau 6 (Bac+4, niveau Master 1) : Développeur d'application",
       en: "RNCP level 6 certification (4 years post-secondary, first-year Master's level): Application developer",
@@ -164,9 +164,9 @@ export const formations = [
   },
 ];
 
-// Études de cas : une page chacune (/projet/:slug), dans l'ordre
-// d'importance. Uniquement des faits vérifiables (README des dépôts,
-// expérience pro) ; pas de chiffre de résultat inventé.
+// Case studies: one page each (/projet/:slug), in order
+// of importance. Only verifiable facts (README of the repositories,
+// work experience); no made-up result figures.
 export const caseStudies = [
   {
     slug: "tv-sports",
@@ -240,7 +240,7 @@ export const caseStudies = [
   },
 ];
 
-// Projets de formation, affichés en cartes simples sous les études de cas.
+// Training projects, shown as simple cards below the case studies.
 export const otherProjects = [
   {
     image: "1.png",

@@ -3,7 +3,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 export const LANGS = ["fr", "en"];
 const STORAGE_KEY = "cv-lang";
 
-// Textes de l'interface (le contenu du CV vit dans data/resumeData.js).
+// Interface texts (the resume content lives in data/resumeData.js).
 const ui = {
   nav: {
     presentation: { fr: "Présentation", en: "About" },
@@ -26,7 +26,7 @@ const ui = {
   otherProjects: { fr: "Projets de formation", en: "Training projects" },
   readCase: { fr: "Lire l'étude de cas", en: "Read the case study" },
   experiences: { fr: "Expériences", en: "Experience" },
-  formations: { fr: "Formations", en: "Education" },
+  education: { fr: "Formations", en: "Education" },
   contactIntro: {
     fr: "Un poste, une question ou un projet ? Écrivez-moi ou appelez-moi.",
     en: "A role, a question or a project? Email or call me.",
@@ -51,8 +51,8 @@ const ui = {
   rights: { fr: "Tous droits réservés.", en: "All rights reserved." },
 };
 
-// Renvoie la traduction d'un texte { fr, en }, ou le texte tel quel
-// s'il est identique dans toutes les langues.
+// Returns the translation of a { fr, en } text, or the text as it is
+// if it is the same in every language.
 export const tr = (value, lang) =>
   value && typeof value === "object" && !Array.isArray(value) ? value[lang] ?? value.fr : value;
 
@@ -63,9 +63,9 @@ function initialLang() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (LANGS.includes(saved)) return saved;
   } catch {
-    // Stockage indisponible (navigation privée) : on retombe sur le navigateur.
+    // Storage unavailable (private browsing): fall back to the browser language.
   }
-  // Pré-rendu (Node, sans navigateur) : français par défaut.
+  // Prerendering (Node, no browser): French by default.
   if (typeof navigator === "undefined") return "fr";
   return navigator.language?.startsWith("fr") ? "fr" : "en";
 }
@@ -78,16 +78,16 @@ export function LangProvider({ children }) {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
-      // Préférence non mémorisée, sans conséquence.
+      // Preference not remembered, without consequence.
     }
   }, [lang]);
 
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
 }
 
-// t("nav.contact") → texte de l'interface ; t(objet) → traduction d'une
-// donnée ; une chaîne qui n'est pas une clé (nom propre, date) est
-// renvoyée telle quelle.
+// t("nav.contact") → interface text; t(object) → translation of a
+// piece of data; a string that is not a key (proper noun, date) is
+// returned as it is.
 export function useLang() {
   const { lang, setLang } = useContext(LangContext);
   const t = (keyOrValue) =>

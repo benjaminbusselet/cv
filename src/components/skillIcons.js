@@ -18,8 +18,8 @@ import {
 } from "react-icons/si";
 import { FaDatabase } from "react-icons/fa6";
 
-// Associe chaque techno affichée dans resumeData.js à son icône et à sa
-// couleur de marque, utilisées par les cartes de CompetencesComponent.
+// Maps each technology shown in resumeData.js to its icon and brand
+// color, used by the cards of SkillsComponent.
 export const skillIcons = {
   HTML5: { icon: SiHtml5, color: "#E34F26" },
   CSS: { icon: SiCss, color: "#663399" },

@@ -4,8 +4,8 @@ import { StaticRouter } from "react-router-dom";
 import App from "./App";
 import { LangProvider } from "./i18n";
 
-// Rendu statique de l'accueil, injecté dans dist/index.html par
-// scripts/prerender.mjs. Le HashRouter n'a qu'une URL indexable.
+// Static rendering of the home page, injected into dist/index.html by
+// scripts/prerender.mjs. The HashRouter has a single indexable URL.
 export function render() {
   return renderToString(
     <LangProvider>

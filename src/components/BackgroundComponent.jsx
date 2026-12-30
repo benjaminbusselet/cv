@@ -1,11 +1,11 @@
 import React from "react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { experiences, formations } from "../data/resumeData";
+import { experiences, education } from "../data/resumeData";
 import { useLang } from "../i18n";
 
-// Entrée : { period, heading, meta?, title?, items? } — commun aux
-// expériences et aux formations.
+// Entry: { period, heading, meta?, title?, items? }, shared by
+// work experience and education.
 function Timeline({ title, entries }) {
   const { t } = useLang();
   return (
@@ -34,20 +34,20 @@ function Timeline({ title, entries }) {
   );
 }
 
-export default function Parcours() {
+export default function Background() {
   const { t } = useLang();
 
   return (
     <section id="parcours" className="section">
       <SectionHeading index="03" title={t("nav.parcours")} />
-      <div className="parcours">
+      <div className="background">
         <Timeline
           title={t("experiences")}
           entries={experiences.map((e) => ({ ...e, heading: e.company }))}
         />
         <Timeline
-          title={t("formations")}
-          entries={formations.map((f) => ({ period: f.period, heading: f.title, meta: f.detail }))}
+          title={t("education")}
+          entries={education.map((f) => ({ period: f.period, heading: f.title, meta: f.detail }))}
         />
       </div>
     </section>

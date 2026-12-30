@@ -6,8 +6,8 @@ import { LANGS, useLang } from "../i18n";
 
 const THEME_KEY = "cv-theme";
 
-// Thème : suit le système tant que l'utilisateur n'a rien choisi ;
-// un clic fixe data-theme sur <html>, que main.css prend en priorité.
+// Theme: follows the system until the user chooses;
+// a click sets data-theme on <html>, which main.css applies first.
 function useTheme() {
   const systemDark = () => typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
   const [theme, setTheme] = useState(() => {
@@ -24,7 +24,7 @@ function useTheme() {
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {
-      // Préférence non mémorisée, sans conséquence.
+      // Preference not remembered, without consequence.
     }
   }, [theme]);
 

@@ -7,7 +7,7 @@ import { imageFor } from "./projectImage";
 import { caseStudies, otherProjects } from "../data/resumeData";
 import { useLang } from "../i18n";
 
-// Visuel d'un projet ; sans capture d'écran, un monogramme en tient lieu.
+// Picture of a project; without a screenshot, a monogram stands in for it.
 export function ProjectVisual({ project }) {
   const src = imageFor(project.image);
   return src ? (
@@ -23,7 +23,7 @@ export function ProjectVisual({ project }) {
   );
 }
 
-export default function Projets() {
+export default function Projects() {
   const { t } = useLang();
 
   return (

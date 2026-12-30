@@ -1,8 +1,8 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-// Fait apparaître un bloc en fondu montant lorsqu'il entre à l'écran.
-// Désactivé si l'utilisateur a demandé moins d'animations au système.
+// Fades a block in, moving up, when it enters the screen.
+// Disabled if the user asked the system for less motion.
 export default function Reveal({ children, delay = 0, as = "div", ...props }) {
   const reduce = useReducedMotion();
   const Tag = motion[as];
