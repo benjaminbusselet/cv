@@ -55,8 +55,8 @@ export default function Header() {
       </Link>
 
       <nav id="main-nav" className={`header__nav ${isOpen ? "header__nav--open" : ""}`}>
-        {SECTIONS.map((id) => (
-          <NavLink key={id} to={`/${id}`} className="header__link">
+        {Object.entries(SECTIONS).map(([id, path]) => (
+          <NavLink key={id} to={`/${path}`} className="header__link">
             {t(`nav.${id}`)}
           </NavLink>
         ))}

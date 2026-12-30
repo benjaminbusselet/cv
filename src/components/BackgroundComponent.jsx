@@ -38,8 +38,8 @@ export default function Background() {
   const { t } = useLang();
 
   return (
-    <section id="parcours" className="section">
-      <SectionHeading index="03" title={t("nav.parcours")} />
+    <section id="background" className="section">
+      <SectionHeading index="03" title={t("nav.background")} />
       <div className="background">
         <Timeline
           title={t("experiences")}

@@ -27,8 +27,8 @@ export default function Projects() {
   const { t } = useLang();
 
   return (
-    <section id="projets" className="section">
-      <SectionHeading index="02" title={t("nav.projets")} intro={t("projectsIntro")} />
+    <section id="projects" className="section">
+      <SectionHeading index="02" title={t("nav.projects")} intro={t("projectsIntro")} />
 
       <div className="cases">
         {caseStudies.map((project, i) => (

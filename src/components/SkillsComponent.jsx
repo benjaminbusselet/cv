@@ -22,8 +22,8 @@ export default function Skills() {
   const { t } = useLang();
 
   return (
-    <section id="competences" className="section">
-      <SectionHeading index="01" title={t("nav.competences")} intro={t("skillsIntro")} />
+    <section id="skills" className="section">
+      <SectionHeading index="01" title={t("nav.skills")} intro={t("skillsIntro")} />
       <div className="skills-panels">
         {skillGroups.map((group, i) => (
           <Reveal className="panel" key={group.title.fr} delay={i * 0.08}>

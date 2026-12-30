@@ -9,7 +9,14 @@ import CvPage from "./components/CvPage";
 // Each section of the home page keeps its own route: navigation
 // works with the HashRouter (no #id anchor possible) and links
 // already shared (/presentation, /projets...) stay valid.
-export const SECTIONS = ["presentation", "competences", "projets", "parcours", "contact"];
+// Section name -> its address. The addresses are public: they stay in French.
+export const SECTIONS = {
+  presentation: "presentation",
+  skills: "competences",
+  projects: "projets",
+  background: "parcours",
+  contact: "contact",
+};
 
 export default function App() {
   const location = useLocation();
@@ -20,8 +27,8 @@ export default function App() {
       <main>
         <Routes location={location}>
           <Route path="/" element={<Home />} />
-          {SECTIONS.map((id) => (
-            <Route key={id} path={`/${id}`} element={<Home section={id} />} />
+          {Object.entries(SECTIONS).map(([id, path]) => (
+            <Route key={id} path={`/${path}`} element={<Home section={id} />} />
           ))}
           <Route path="/projet/:slug" element={<ProjectPage />} />
           <Route path="/cv" element={<CvPage />} />

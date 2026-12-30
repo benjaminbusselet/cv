@@ -7,9 +7,9 @@ const STORAGE_KEY = "cv-lang";
 const ui = {
   nav: {
     presentation: { fr: "Présentation", en: "About" },
-    competences: { fr: "Compétences", en: "Skills" },
-    projets: { fr: "Projets", en: "Projects" },
-    parcours: { fr: "Parcours", en: "Background" },
+    skills: { fr: "Compétences", en: "Skills" },
+    projects: { fr: "Projets", en: "Projects" },
+    background: { fr: "Parcours", en: "Background" },
     contact: { fr: "Contact", en: "Contact" },
   },
   heroCta: { fr: "Voir mes projets", en: "See my projects" },
